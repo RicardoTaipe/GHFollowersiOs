@@ -26,7 +26,7 @@ class SearchVC: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        navigationController?.isNavigationBarHidden = true
+        navigationController?.setNavigationBarHidden(true, animated: true)
     }
 
     @objc func pushFollowerListVC() {
@@ -56,8 +56,7 @@ class SearchVC: UIViewController {
         view.addSubview(logoImageView)
         logoImageView.translatesAutoresizingMaskIntoConstraints = false
         logoImageView.image = UIImage(named: "gh-logo")
-        // TODO: remove this line after uploading images
-        logoImageView.backgroundColor = .systemBlue
+        
         NSLayoutConstraint.activate([
             logoImageView.topAnchor.constraint(
                 equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 80),
@@ -103,4 +102,8 @@ extension SearchVC: UITextFieldDelegate {
         pushFollowerListVC()
         return true
     }
+}
+
+#Preview {
+    SearchVC()
 }

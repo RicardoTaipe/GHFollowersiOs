@@ -48,6 +48,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             createSearchNC(),
             createFavoriteNavigationController(),
         ]
+        tabBar.tabBar.tintColor = .systemGreen
+        tabBar.tabBar.backgroundColor = .systemBackground
         return tabBar
     }
     

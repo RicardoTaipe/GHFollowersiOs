@@ -6,7 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		80BD32382D8DF0DF008BB1B8 /* GFEmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80BD32372D8DF0DF008BB1B8 /* GFEmptyStateView.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		80BD32372D8DF0DF008BB1B8 /* GFEmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GFEmptyStateView.swift; sourceTree = "<group>"; };
 		80F0A80D2D83BBB9006D172F /* GHFollowers.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GHFollowers.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -45,8 +50,9 @@
 		80F0A8042D83BBB9006D172F = {
 			isa = PBXGroup;
 			children = (
-				80F0A80F2D83BBB9006D172F /* GHFollowers */,
+				80BD32372D8DF0DF008BB1B8 /* GFEmptyStateView.swift */,
 				80F0A80E2D83BBB9006D172F /* Products */,
+				80F0A80F2D83BBB9006D172F /* GHFollowers */,
 			);
 			sourceTree = "<group>";
 		};
@@ -132,6 +138,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				80BD32382D8DF0DF008BB1B8 /* GFEmptyStateView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
