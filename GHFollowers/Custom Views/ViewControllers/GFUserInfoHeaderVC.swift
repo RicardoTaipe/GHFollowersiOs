@@ -61,7 +61,7 @@ class GFUserInfoHeaderVC: UIViewController {
             avatarImageView.topAnchor.constraint(
                 equalTo: view.topAnchor, constant: padding),
             avatarImageView.leadingAnchor.constraint(
-                equalTo: view.leadingAnchor, constant: padding),
+                equalTo: view.leadingAnchor),
             avatarImageView.widthAnchor.constraint(equalToConstant: 90),
             avatarImageView.heightAnchor.constraint(equalToConstant: 90),
 
@@ -71,7 +71,7 @@ class GFUserInfoHeaderVC: UIViewController {
                 equalTo: avatarImageView.trailingAnchor,
                 constant: textImagePadding),
             usernameLabel.trailingAnchor.constraint(
-                equalTo: view.trailingAnchor, constant: -padding),
+                equalTo: view.trailingAnchor),
             usernameLabel.heightAnchor.constraint(equalToConstant: 38),
 
             nameLabel.centerYAnchor.constraint(
@@ -80,7 +80,7 @@ class GFUserInfoHeaderVC: UIViewController {
                 equalTo: avatarImageView.trailingAnchor,
                 constant: textImagePadding),
             nameLabel.trailingAnchor.constraint(
-                equalTo: view.trailingAnchor, constant: -padding),
+                equalTo: view.trailingAnchor),
             nameLabel.heightAnchor.constraint(equalToConstant: 20),
 
             locationImageView.bottomAnchor.constraint(
@@ -96,7 +96,7 @@ class GFUserInfoHeaderVC: UIViewController {
             locationLabel.leadingAnchor.constraint(
                 equalTo: locationImageView.trailingAnchor, constant: 5),
             locationLabel.trailingAnchor.constraint(
-                equalTo: view.trailingAnchor, constant: -padding),
+                equalTo: view.trailingAnchor),
             locationLabel.heightAnchor.constraint(equalToConstant: 20),
 
             bioLabel.topAnchor.constraint(
@@ -105,7 +105,7 @@ class GFUserInfoHeaderVC: UIViewController {
             bioLabel.leadingAnchor.constraint(
                 equalTo: avatarImageView.leadingAnchor),
             bioLabel.trailingAnchor.constraint(
-                equalTo: view.trailingAnchor, constant: -padding),
+                equalTo: view.trailingAnchor),
             bioLabel.heightAnchor.constraint(equalToConstant: 60),
 
         ])

@@ -31,5 +31,10 @@ class GFButton: UIButton {
         // set to false to use autolayout
         translatesAutoresizingMaskIntoConstraints = false
     }
+    
+    func set(backgroundColor: UIColor, title: String) {
+        self.backgroundColor = backgroundColor
+        self.setTitle(title, for: .normal)
+    }
 
 }
