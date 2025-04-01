@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import SafariServices
 
 private var containerView: UIView!
 
@@ -51,5 +52,11 @@ extension UIViewController {
         let emptyStateView = GFEmptyStateView(message: message)
         emptyStateView.frame = view.bounds
         view.addSubview(emptyStateView)
+    }
+    
+    func presentSafariVc(with url: URL){
+        let safariVC = SFSafariViewController(url: url)
+        safariVC.preferredBarTintColor = .systemGreen
+        present(safariVC, animated: true)
     }
 }

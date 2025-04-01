@@ -17,6 +17,9 @@ class GFFollowerItemVC: GFItemInfoVC {
     private func configureItems() {
         itemInfoViewOne.set(itemInfoType: .followers, withCount: user.followers)
         itemInfoViewTwo.set(itemInfoType: .following, withCount: user.following)
-        actionButton.set(backgroundColor: .systemGreen, title: "Git followers")
+        actionButton.set(backgroundColor: .systemGreen, title: "Get followers")
+    }
+    override func actionButtonTapped() {
+        delegate.didTapGetFollowers(for: user)
     }
 }
