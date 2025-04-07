@@ -22,35 +22,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         window = UIWindow(frame: windowScene.coordinateSpace.bounds)
         window?.windowScene = windowScene
-        window?.rootViewController = createTabBar()
+        window?.rootViewController = GFTabBarController()
         window?.makeKeyAndVisible()
         configureNavigationBar()
-    }
-
-    func createSearchNC() -> UINavigationController {
-        let searchVC = SearchVC()
-        searchVC.title = "Search"
-        searchVC.tabBarItem = UITabBarItem(tabBarSystemItem: .search, tag: 0)
-        return UINavigationController(rootViewController: searchVC)
-    }
-
-    func createFavoriteNavigationController() -> UINavigationController {
-        let favoriteListVC = FavoriteListVC()
-        favoriteListVC.title = "Favorites"
-        favoriteListVC.tabBarItem = UITabBarItem(
-            tabBarSystemItem: .favorites, tag: 1)
-        return UINavigationController(rootViewController: favoriteListVC)
-    }
-
-    func createTabBar() -> UITabBarController {
-        let tabBar = UITabBarController()
-        tabBar.viewControllers = [
-            createSearchNC(),
-            createFavoriteNavigationController(),
-        ]
-        tabBar.tabBar.tintColor = .systemGreen
-        tabBar.tabBar.backgroundColor = .systemBackground
-        return tabBar
     }
     
     func configureNavigationBar() {
