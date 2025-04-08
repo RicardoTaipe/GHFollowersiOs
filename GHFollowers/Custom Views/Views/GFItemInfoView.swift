@@ -26,9 +26,7 @@ class GFItemInfoView: UIView {
     }
 
     private func configure() {
-        addSubview(symBolImageView)
-        addSubview(titleLabel)
-        addSubview(countLabel)
+        addSubviews(symBolImageView, titleLabel, countLabel)
 
         symBolImageView.translatesAutoresizingMaskIntoConstraints = false
         symBolImageView.contentMode = .scaleAspectFill
@@ -55,23 +53,23 @@ class GFItemInfoView: UIView {
             countLabel.heightAnchor.constraint(equalToConstant: 18),
         ])
     }
-    
-    func set(itemInfoType: ItemInfoType, withCount count: Int){
+
+    func set(itemInfoType: ItemInfoType, withCount count: Int) {
         switch itemInfoType {
         case .gists:
-            symBolImageView.image = UIImage(systemName: SFSymbols.gists)
+            symBolImageView.image = SFSymbols.gists
             titleLabel.text = "Public Gists"
             break
         case .repos:
-            symBolImageView.image = UIImage(systemName: SFSymbols.repos)
+            symBolImageView.image = SFSymbols.repos
             titleLabel.text = "Public Repos"
             break
         case .followers:
-            symBolImageView.image = UIImage(systemName: SFSymbols.followers)
+            symBolImageView.image = SFSymbols.followers
             titleLabel.text = "Followers"
             break
         case .following:
-            symBolImageView.image = UIImage(systemName: SFSymbols.following)
+            symBolImageView.image = SFSymbols.following
             titleLabel.text = "Following"
             break
         }

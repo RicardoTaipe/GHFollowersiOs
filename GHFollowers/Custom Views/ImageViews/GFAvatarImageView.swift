@@ -9,7 +9,7 @@ import UIKit
 
 class GFAvatarImageView: UIImageView {
     
-    let placeholderImage: UIImage = UIImage(named: "avatar-placeholder")!
+    let placeholderImage: UIImage = Images.placeholder!
     let cache = NetworkManager.shared.cache
      
     override init(frame: CGRect) {
@@ -28,28 +28,14 @@ class GFAvatarImageView: UIImageView {
         translatesAutoresizingMaskIntoConstraints = false
     }	
 
-    func downloadImage(from url: String) {
-        let cacheKey = NSString(string: url)
-        if let cachedImage = cache.object(forKey: cacheKey) {
-            self.image = cachedImage
-            return
-        }
-        
-        guard let url = URL(string: url) else { return }
-        let task = URLSession.shared.dataTask(with: url) {
-            [weak self] data, response, error in
+    func downloadImage(fromURL url: String) {
+        NetworkManager.shared.downloadImage(from: url) {
+            [weak self] image in
             guard let self = self else { return }
-            if error != nil { return }
-            guard let response = response as? HTTPURLResponse,response.statusCode == 200 else { return }
-            guard let data = data else { return }
-            guard let image = UIImage(data: data) else { return }
-            self.cache.setObject(image, forKey: cacheKey)
-            
             DispatchQueue.main.async {
                 self.image = image
             }
         }
-        task.resume()
     }
 
 }

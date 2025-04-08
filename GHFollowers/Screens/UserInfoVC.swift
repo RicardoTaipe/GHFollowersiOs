@@ -8,24 +8,26 @@
 import UIKit
 
 protocol UserInfoVCDelegate: AnyObject {
-    func didTapGithubProfile(for user: User)
-    func didTapGetFollowers(for user: User)
+    func didRequestFollowers(for username: String)
 }
 
 class UserInfoVC: UIViewController {
+    let scrollView = UIScrollView()
+    let contentView = UIView()
+
     let headerView = UIView()
     let itemViewOne = UIView()
     let itemViewTwo = UIView()
     var itemViews: [UIView] = []
     let dateLabel = GFBodyLabel(textAlignment: .center)
     var username: String!
-    weak var delegate: FollowerListVCDelegate!
+    weak var delegate: UserInfoVCDelegate!
 
     override func viewDidLoad() {
         super.viewDidLoad()
         configureViewController()
         layoutUI()
-
+        configureScrollView()
         getUserInfo()
     }
 
@@ -47,17 +49,15 @@ class UserInfoVC: UIViewController {
     }
 
     func configureUIElements(with user: User) {
-        let repoItemVC = GFRepoItemVC(user: user)
-        repoItemVC.delegate = self
-
-        let followerItemVC = GFFollowerItemVC(user: user)
-        followerItemVC.delegate = self
-
-        self.add(childVC: repoItemVC, to: self.itemViewOne)
-        self.add(childVC: followerItemVC, to: self.itemViewTwo)
+        self.add(
+            childVC: GFRepoItemVC(user: user, delegate: self),
+            to: self.itemViewOne)
+        self.add(
+            childVC: GFFollowerItemVC(user: user, delegate: self),
+            to: self.itemViewTwo)
         self.add(childVC: GFUserInfoHeaderVC(user: user), to: self.headerView)
         self.dateLabel.text =
-            "Github since \(user.createdAt.convertToDisplayFormat())"
+            "Github since \(user.createdAt.convertToMonthYearFormat())"
     }
 
     func layoutUI() {
@@ -66,20 +66,20 @@ class UserInfoVC: UIViewController {
         let itemHeight: CGFloat = 140
 
         for itemView in itemViews {
-            view.addSubview(itemView)
+            contentView.addSubview(itemView)
             itemView.translatesAutoresizingMaskIntoConstraints = false
             NSLayoutConstraint.activate([
                 itemView.leadingAnchor.constraint(
-                    equalTo: view.leadingAnchor, constant: padding),
+                    equalTo: contentView.leadingAnchor, constant: padding),
                 itemView.trailingAnchor.constraint(
-                    equalTo: view.trailingAnchor, constant: -padding),
+                    equalTo: contentView.trailingAnchor, constant: -padding),
             ])
         }
 
         NSLayoutConstraint.activate([
             headerView.topAnchor.constraint(
-                equalTo: view.safeAreaLayoutGuide.topAnchor),
-            headerView.heightAnchor.constraint(equalToConstant: 180),
+                equalTo: contentView.topAnchor),
+            headerView.heightAnchor.constraint(equalToConstant: 210),
 
             itemViewOne.topAnchor.constraint(
                 equalTo: headerView.bottomAnchor, constant: padding),
@@ -91,7 +91,7 @@ class UserInfoVC: UIViewController {
 
             dateLabel.topAnchor.constraint(
                 equalTo: itemViewTwo.bottomAnchor, constant: padding),
-            dateLabel.heightAnchor.constraint(equalToConstant: 18),
+            dateLabel.heightAnchor.constraint(equalToConstant: 50),
 
         ])
     }
@@ -103,6 +103,19 @@ class UserInfoVC: UIViewController {
             action: #selector(dismissVC))
         navigationItem.rightBarButtonItem = doneBUtton
 
+    }
+
+    func configureScrollView() {
+        view.addSubview(scrollView)
+        scrollView.addSubview(contentView)
+        scrollView.pinToEdges(of: view)
+        contentView.pinToEdges(of: scrollView)
+        
+        NSLayoutConstraint.activate([
+            contentView.widthAnchor.constraint(equalTo: scrollView.widthAnchor),
+            contentView.heightAnchor.constraint(equalToConstant: 600)
+        ])
+        
     }
 
     func add(childVC: UIViewController, to containerView: UIView) {
@@ -118,7 +131,7 @@ class UserInfoVC: UIViewController {
 
 }
 
-extension UserInfoVC: UserInfoVCDelegate {
+extension UserInfoVC: GFRepoItemVCDelegate, GFFollowerItemVCDelegate {
     func didTapGithubProfile(for user: User) {
         guard let url = URL(string: user.htmlUrl) else {
             presentGFAlertOnMainThread(
