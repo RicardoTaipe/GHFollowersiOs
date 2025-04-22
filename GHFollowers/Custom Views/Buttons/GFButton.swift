@@ -41,3 +41,7 @@ class GFButton: UIButton {
     }
 
 }
+
+#Preview {
+    GFButton(color: .systemBlue, title: "Preview", systemImageName: "plus")
+}
