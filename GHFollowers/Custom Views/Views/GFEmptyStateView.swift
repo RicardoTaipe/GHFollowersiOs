@@ -66,7 +66,7 @@ class GFEmptyStateView: UIView {
                 equalTo: self.trailingAnchor, constant: 170),
             logoImageView.bottomAnchor
                 .constraint(
-                    equalTo: self.bottomAnchor, constant: logoBottomConstant),
+                    equalTo: self.safeAreaLayoutGuide.bottomAnchor, constant: logoBottomConstant),
         ])
     }
 
