@@ -47,6 +47,20 @@ class FollowerListVC: GFDataLoadingVc {
         super.viewWillAppear(animated)
         navigationController?.setNavigationBarHidden(false, animated: true)
     }
+    
+    override func updateContentUnavailableConfiguration(using state: UIContentUnavailableConfigurationState) {
+        if followers.isEmpty && !isLoadingMoreFollowers {
+            var config = UIContentUnavailableConfiguration.empty()
+            config.image = .init(systemName: "person.slash")
+            config.text = "No followers yet"
+            config.secondaryText = "This user has no followers. Go follow them!"
+            contentUnavailableConfiguration = config
+        }else if isSearching && filteredFollowers.isEmpty {
+            contentUnavailableConfiguration = UIContentUnavailableConfiguration.search()
+        }else{
+            contentUnavailableConfiguration = nil
+        }
+    }
 
     func configureViewcontroller() {
         view.backgroundColor = .systemBackground
@@ -101,15 +115,9 @@ class FollowerListVC: GFDataLoadingVc {
     func updateUI(with followers: [Follower]) {
         if followers.count < 100 { self.hasMoreFollowers = false }
         self.followers.append(contentsOf: followers)
-        if self.followers.isEmpty {
-            DispatchQueue.main.async {
-                self.showEmptyStateView(
-                    with:
-                        "This user does not have any followers. Go follow them 😁",
-                    in: self.view)
-            }
-        }
+    
         self.updateData(on: followers)
+        setNeedsUpdateContentUnavailableConfiguration()
     }
 
     func configureDataSource() {
@@ -222,6 +230,7 @@ extension FollowerListVC: UISearchResultsUpdating {
             $0.login.lowercased().contains(filter.lowercased())
         }
         updateData(on: filteredFollowers)
+        setNeedsUpdateContentUnavailableConfiguration()
     }
 }
 
