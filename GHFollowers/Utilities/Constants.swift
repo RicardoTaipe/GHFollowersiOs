@@ -14,10 +14,11 @@ enum SFSymbols {
     static let followers = UIImage(systemName: "heart")
     static let following = UIImage(systemName: "person_2")
 }
+
 enum Images {
-    static let ghLogo = UIImage(named: "gh-logo")
-    static let placeholder = UIImage(named: "avatar-placeholder")
-    static let emptySteLogo = UIImage(named: "empty-state-logo")
+    static let ghLogo = UIImage(resource: .ghLogo)
+    static let placeholder = UIImage(resource: .avatarPlaceholder)
+    static let emptySteLogo = UIImage(resource: .emptyStateLogo)
 }
 
 enum ScreenSize {
