@@ -82,19 +82,19 @@ class FollowerListVC: GFDataLoadingVc {
     func getFollowers(username: String, page: Int) {
         showLoadingView()
         isLoadingMoreFollowers = true
-        NetworkManager.shared.getFollowers(for: userName, page: page) {
-            [weak self] result in
-            guard let self = self else { return }
-            self.dismissLoadingView()
-            switch result {
-            case .success(let followers):
-                self.updateUI(with: followers)
-
-            case .failure(let error):
-                self.presentGFAlertOnMainThread(
-                    title: "Error", message: error.rawValue, buttonTitle: "Ok")
+        Task{
+            do {
+                let followers = try await NetworkManager.shared.getFollowers(for: username, page: page)
+                updateUI(with: followers)
+                dismissLoadingView()
+            } catch {
+                if let gfError = error as? GFError {
+                    presentGFAlert(title: "Error", message: gfError.rawValue, buttonTitle: "Ok")
+                }else{
+                    presentDefaultError()
+                }
+                dismissLoadingView()
             }
-            self.isLoadingMoreFollowers = false
         }
     }
 
@@ -136,16 +136,18 @@ class FollowerListVC: GFDataLoadingVc {
 
     @objc func addbuttonTapped() {
         showLoadingView()
-        NetworkManager.shared.getUserInfo(for: userName) { [weak self] result in
-            guard let self = self else { return }
-            self.dismissLoadingView()
-            switch result {
-            case .success(let user):
-                self.addUsertToFavorites(user: user)
-            case .failure(let error):
-                self.presentGFAlertOnMainThread(
-                    title: "Something went wrong", message: error.rawValue,
-                    buttonTitle: "Ok")
+        Task{
+            do{
+                let user = try await NetworkManager.shared.getUserInfo(for: userName)
+                addUsertToFavorites(user: user)
+            }catch {
+                if let gfError = error as? GFError {
+                    presentGFAlert(
+                        title: "Something went wrong", message: gfError.rawValue,
+                        buttonTitle: "Ok")
+                }else{
+                    presentDefaultError()
+                }
             }
         }
     }
@@ -156,20 +158,23 @@ class FollowerListVC: GFDataLoadingVc {
         PersistenceManager.updateWith(favorite: favorite, actionType: .add) { [weak self] error in
             guard let self = self else { return }
             guard let error = error else {
-                self.presentGFAlertOnMainThread(
-                    title: "Success!",
-                    message:"You have successfully favorited this user 🎉",
-                    buttonTitle: "Hooray!"
-                )
+                DispatchQueue.main.async{
+                    self.presentGFAlert(
+                        title: "Success!",
+                        message:"You have successfully favorited this user 🎉",
+                        buttonTitle: "Hooray!"
+                    )
+                }
                 return
             }
-            self.presentGFAlertOnMainThread(
-                title: "Something went wrong", message: error.rawValue,
-                buttonTitle: "Ok"
-            )
+            DispatchQueue.main.async{
+                self.presentGFAlert(
+                    title: "Something went wrong", message: error.rawValue,
+                    buttonTitle: "Ok"
+                )
+            }
         }
     }
-
 }
 
 extension FollowerListVC: UICollectionViewDelegate {

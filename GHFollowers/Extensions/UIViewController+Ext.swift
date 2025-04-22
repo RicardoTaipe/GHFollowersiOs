@@ -5,24 +5,33 @@
 //  Created by Ricardo David Taipe Hidalgo on 14/3/25.
 //
 
-import UIKit
 import SafariServices
+import UIKit
 
 extension UIViewController {
-    
-    func presentGFAlertOnMainThread(
+
+    func presentGFAlert(
         title: String, message: String, buttonTitle: String
     ) {
-        DispatchQueue.main.async {
-            let alertVC = GFAlertVC(
-                title: title, message: message, buttonTitle: buttonTitle)
-            alertVC.modalTransitionStyle = .crossDissolve
-            alertVC.modalPresentationStyle = .overFullScreen
-            self.present(alertVC, animated: true)
-        }
+        let alertVC = GFAlertVC(
+            title: title, message: message, buttonTitle: buttonTitle)
+        alertVC.modalTransitionStyle = .crossDissolve
+        alertVC.modalPresentationStyle = .overFullScreen
+        present(alertVC, animated: true)
     }
-    
-    func presentSafariVc(with url: URL){
+
+    func presentDefaultError() {
+        let alertVC = GFAlertVC(
+            title: "Something went wrong",
+            message:
+                "We were unable to complete your request. Please try again later.",
+            buttonTitle: "Ok")
+        alertVC.modalTransitionStyle = .crossDissolve
+        alertVC.modalPresentationStyle = .overFullScreen
+        present(alertVC, animated: true)
+    }
+
+    func presentSafariVc(with url: URL) {
         let safariVC = SFSafariViewController(url: url)
         safariVC.preferredBarTintColor = .systemGreen
         present(safariVC, animated: true)
